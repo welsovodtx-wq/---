@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Виктория — парикмахерская в Ульяновске | Стрижки</title>
+<meta name="description" content="Парикмахерская «Виктория» в Ульяновске. Стрижки, укладки, уход. Ул. Ульяны Громовой, 5. Ежедневно 09:00–19:00.">
+<style>
+:root{
+  --bg:#faf6f1; --card:#ffffff; --ink:#2c2420; --muted:#8a7d73;
+  --accent:#b45a3c; --accent-dark:#8f4530; --line:#e9dfd4;
+  --serif:Georgia,'Times New Roman',serif; --sans:'Segoe UI',Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6}
+img{display:block;max-width:100%}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:.01em}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+section{padding:72px 0}
+.kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
+.sub{color:var(--muted);max-width:560px;margin-bottom:38px}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(250,246,241,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1100px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:var(--serif);font-size:22px;text-decoration:none;color:var(--ink)}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:24px}
+nav a{text-decoration:none;color:var(--ink);font-size:14px;opacity:.8;transition:.25s}
+nav a:hover{opacity:1;color:var(--accent)}
+.hcall{background:var(--ink);color:#fff;padding:9px 18px;border-radius:999px;text-decoration:none;font-size:14px;white-space:nowrap;transition:.25s}
+.hcall:hover{background:var(--accent)}
+@media(max-width:720px){nav{display:none}}
+
+/* hero */
+.hero{height:92vh;min-height:540px;position:relative;overflow:hidden;display:flex;align-items:center}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;animation:slowzoom 18s ease-out forwards}
+@keyframes slowzoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,.55),rgba(20,14,10,.25) 55%,rgba(250,246,241,.97))}
+.hero-in{position:relative;z-index:2;color:#fff}
+.hero-in .kicker{color:#e8c9a8}
+.hero-in h1{font-size:clamp(40px,6.5vw,72px);line-height:1.08;max-width:760px;margin-bottom:18px;opacity:0;transform:translateY(30px);animation:up 1s .3s ease forwards}
+.hero-in p{font-size:18px;max-width:480px;opacity:0;transform:translateY(30px);animation:up 1s .55s ease forwards;color:#f3ece4}
+.hero-btns{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;opacity:0;transform:translateY(30px);animation:up 1s .8s ease forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.btn{display:inline-block;padding:14px 30px;border-radius:999px;text-decoration:none;font-size:15px;transition:.3s}
+.btn-fill{background:var(--accent);color:#fff}
+.btn-fill:hover{background:var(--accent-dark);transform:translateY(-2px)}
+.btn-ghost{border:1px solid rgba(255,255,255,.6);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--accent);transform:translateY(-2px)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.about-imgs{display:grid;gap:16px}
+.about-imgs img{border-radius:14px;box-shadow:0 18px 40px rgba(44,36,32,.14);width:100%;height:280px;object-fit:cover}
+.about p{color:#4a4038;margin-bottom:14px}
+@media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+
+/* services */
+#services{background:#fff}
+.srv{border-bottom:1px solid var(--line)}
+.srv-row{display:flex;align-items:baseline;gap:18px;padding:22px 4px;cursor:pointer;transition:.25s}
+.srv-row:hover{padding-left:12px}
+.srv-name{font-family:var(--serif);font-size:21px;white-space:nowrap}
+.srv-dots{flex:1;border-bottom:2px dotted #d8cabd;transform:translateY(-5px)}
+.srv-price{font-family:var(--serif);font-size:19px;color:var(--accent);white-space:nowrap}
+.srv-arrow{color:var(--muted);transition:.3s}
+.srv.open .srv-arrow{transform:rotate(180deg)}
+.srv-body{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.srv.open .srv-body{max-height:300px}
+.srv-body-in{padding:2px 4px 24px;color:#5b5148;max-width:640px}
+.srv-body-in .btn{margin-top:14px}
+@media(max-width:560px){.srv-name{font-size:17px}.srv-price{font-size:16px}}
+
+/* masters */
+.m-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.m-card{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(44,36,32,.08);transition:.35s}
+.m-card:hover{transform:translateY(-6px);box-shadow:0 22px 46px rgba(44,36,32,.15)}
+.m-card img{height:330px;width:100%;object-fit:cover;filter:grayscale(1);transition:.5s}
+.m-card:hover img{filter:none}
+.m-card .in{padding:18px}
+.m-card h3{font-size:20px}
+.m-card p{color:var(--muted);font-size:14px}
+@media(max-width:820px){.m-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.m-grid{grid-template-columns:1fr}}
+
+/* gallery */
+#gallery{background:#fff}
+.g-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.g-item{position:relative;border-radius:12px;overflow:hidden;cursor:default}
+.g-item img{width:100%;height:210px;object-fit:cover;transition:.6s}
+.g-item:hover img{transform:scale(1.08)}
+.g-cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;color:#fff;font-size:13px;background:linear-gradient(transparent,rgba(20,14,10,.75));opacity:0;transition:.4s}
+.g-item:hover .g-cap{opacity:1}
+@media(max-width:820px){.g-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.g-grid{grid-template-columns:1fr}.g-item img{height:240px}}
+
+/* contacts */
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.c-line{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.c-line b{min-width:96px;font-weight:600}
+.c-phone{font-family:var(--serif);font-size:30px;text-decoration:none;color:var(--ink);display:inline-block;margin:6px 0 4px}
+.c-phone:hover{color:var(--accent)}
+.c-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.map-ph{border-radius:14px;overflow:hidden;box-shadow:0 14px 36px rgba(44,36,32,.12);background:#e8dfd3;min-height:300px}
+.map-ph iframe{width:100%;height:340px;border:0;display:block}
+@media(max-width:820px){.c-grid{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--ink);color:#cfc4ba;padding:40px 0 30px;margin-top:20px}
+.f-top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.f-logo{font-family:var(--serif);font-size:22px;color:#fff}
+.f-links{display:flex;gap:20px;flex-wrap:wrap;font-size:13px}
+.f-links a{color:#cfc4ba;text-decoration:none;cursor:pointer;transition:.25s}
+.f-links a:hover{color:#fff}
+.f-note{margin-top:18px;font-size:12px;color:#8a7d73}
+
+/* modals */
+.overlay{position:fixed;inset:0;background:rgba(30,22,16,.55);z-index:100;display:none;align-items:flex-start;justify-content:center;padding:5vh 16px;overflow-y:auto}
+.overlay.show{display:flex;animation:fadein .3s}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.modal{background:var(--card);border-radius:16px;max-width:720px;width:100%;padding:34px 34px 30px;position:relative;animation:mup .35s ease}
+@keyframes mup{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.modal h3{font-size:26px;margin-bottom:16px;padding-right:40px}
+.modal p,.modal li{color:#4a4038;font-size:14.5px;margin-bottom:10px}
+.modal ul{padding-left:20px;margin-bottom:12px}
+.modal .x{position:absolute;top:16px;right:18px;background:none;border:none;font-size:26px;cursor:pointer;color:var(--muted);line-height:1}
+.modal .x:hover{color:var(--accent)}
+.mdoc{display:none}
+.mdoc.show{display:block}
+
+/* cookie bar */
+.cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:90;background:var(--ink);color:#f0e9e2;border-radius:14px;padding:16px 20px;display:none;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:0 16px 40px rgba(0,0,0,.3);animation:mup .4s}
+.cookie.show{display:flex}
+.cookie p{font-size:13.5px;flex:1;min-width:220px}
+.cookie a{color:#e8c9a8;cursor:pointer;text-decoration:underline}
+.cookie button{background:var(--accent);color:#fff;border:none;border-radius:999px;padding:10px 22px;cursor:pointer;font-size:14px;transition:.25s}
+.cookie button:hover{background:var(--accent-dark)}
+
+/* admin */
+.adminbtn{position:fixed;right:18px;bottom:18px;z-index:80;background:var(--ink);color:#fff;border:none;border-radius:999px;width:46px;height:46px;font-size:19px;cursor:pointer;opacity:.55;transition:.3s;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.adminbtn:hover{opacity:1;transform:scale(1.06)}
+.panel .fld{margin-bottom:14px}
+.panel label{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.panel input,.panel textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:14px;background:#fdfbf8}
+.panel textarea{resize:vertical;min-height:64px}
+.panel .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ph-btn{font-size:13px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:#fdfbf8;cursor:pointer;margin:3px 4px 3px 0;transition:.25s}
+.ph-btn:hover{border-color:var(--accent);color:var(--accent)}
+.p-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.p-actions button{padding:11px 20px;border-radius:999px;border:none;cursor:pointer;font-size:14px;transition:.25s}
+.p-save{background:var(--accent);color:#fff}.p-save:hover{background:var(--accent-dark)}
+.p-reset{background:#f0e6dc;color:var(--ink)}
+.p-dl,.p-up{background:#efe9e2;color:var(--ink)}
+.msg{margin-top:12px;font-size:13px;color:var(--accent);min-height:18px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.rv.show{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hwrap">
+    <a class="logo" href="#top">Виктория<span>.</span></a>
+    <nav>
+      <a href="#about">О салоне</a>
+      <a href="#services">Стрижки</a>
+      <a href="#masters">Мастера</a>
+      <a href="#gallery">Галерея</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="hcall" id="hcall" href="#">Позвонить</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="wrap hero-in">
+    <div class="kicker">Парикмахерская · Ульяновск</div>
+    <h1>Хорошая стрижка без лишнего шума</h1>
+    <p>Аккуратно, по делу и без переплат. Приходите — постригем так, чтобы вы вернулись.</p>
+    <div class="hero-btns">
+      <a class="btn btn-fill" id="heroCall" href="#">Записаться</a>
+      <a class="btn btn-ghost" href="#services">Смотреть цены</a>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="wrap about-grid">
+    <div class="about-imgs rv">
+      <img id="about1" alt="Инструменты мастера">
+      <img id="about2" alt="Рабочее место">
+    </div>
+    <div class="rv">
+      <div class="kicker">О салоне</div>
+      <h2>Просто парикмахерская, какой она и должна быть</h2>
+      <p>«Виктория» — небольшая парикмахерская в Северном микрорайоне. Мы не обещаем «имидж-консалтинг» и не рисуем на бумажке список услуг на три экрана. Стрижём, уложим, побреем — и сделаем это хорошо.</p>
+      <p>Работаем ежедневно с 9:00 до 19:00. Записываться не обязательно, но с записью вам не придётся ждать. Цена известна до стрижки, а не после.</p>
+      <p>Инструменты стерилизуем, мастера с опытом, атмосфера — спокойная, без навязывания.</p>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="kicker rv">Услуги</div>
+    <h2 class="rv">Стрижки</h2>
+    <p class="sub rv">Нажмите на услугу — откроются подробности и цена. Понравилось — жмите «Записаться», наберётся номер, и дело за малым.</p>
+    <div id="srvList" class="rv"></div>
+  </div>
+</section>
+
+<section id="masters">
+  <div class="wrap">
+    <div class="kicker rv">Команда</div>
+    <h2 class="rv">Мастера</h2>
+    <p class="sub rv">Опытные, спокойные, слушают то, что вы говорите, а не то, что им удобнее слышать.</p>
+    <div class="m-grid" id="mGrid"></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="kicker rv">Наши работы</div>
+    <h2 class="rv">Галерея</h2>
+    <p class="sub rv">Наведите курсор — увидите подпись.</p>
+    <div class="g-grid" id="gGrid"></div>
+  </div>
+</section>
+
+<section id="contacts">
+  <div class="wrap">
+    <div class="kicker rv">Контакты</div>
+    <h2 class="rv">Как нас найти</h2>
+    <div class="c-grid">
+      <div class="rv">
+        <div class="c-line"><b>Адрес</b><span id="cAddr"></span></div>
+        <div class="c-line"><b>Часы</b><span id="cHours"></span></div>
+        <div class="c-line"><b>Телефон</b><span><a class="c-phone" id="cPhone" href="#"></a><br><span style="font-size:13px;color:var(--muted)">Звоните в рабочее время — или просто приходите.</span></span></div>
+        <div class="c-btns">
+          <a class="btn btn-fill" id="cCall" href="#">Позвонить</a>
+          <a class="btn btn-dark" id="c2gis" target="_blank" rel="noopener">Карта 2ГИС</a>
+          <a class="btn btn-dark" id="cVk" target="_blank" rel="noopener">Группа ВК</a>
+        </div>
+      </div>
+      <div class="map-ph rv">
+        <iframe title="Карта" src="https://yandex.ru/map-widget/v1/?text=%D0%A3%D0%BB%D1%8C%D1%8F%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A3%D0%BB%D1%8C%D1%8F%D0%BD%D1%8B%20%D0%93%D1%80%D0%BE%D0%BC%D0%BE%D0%B2%D0%BE%D0%B9%2C%205&z=17"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-logo">Виктория<span style="color:var(--accent)">.</span></div>
+      <div class="f-links">
+        <a onclick="openDoc('policy')">Политика конфиденциальности</a>
+        <a onclick="openDoc('cookies')">Файлы cookie</a>
+        <a onclick="openDoc('owner')">О владельце</a>
+      </div>
+    </div>
+    <div class="f-note" id="fOwner"></div>
+    <div class="f-note" id="fYear"></div>
+  </div>
+</footer>
+
+<!-- правовые модальные окна -->
+<div class="overlay" id="docsOv" onclick="if(event.target===this)closeDocs()">
+  <div class="modal">
+    <button class="x" onclick="closeDocs()">×</button>
+    <div class="mdoc" id="doc-policy">
+      <h3>Политика конфиденциальности</h3>
+      <p>Настоящая Политика определяет порядок обработки персональных данных посетителей сайта парикмахерской «Виктория» (далее — Сайт) в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных».</p>
+      <p><b>1. Оператор.</b> Оператором обработки персональных данных является <span id="pOwner1"></span>.</p>
+      <p><b>2. Какие данные обрабатываются.</b> Сайт не содержит форм сбора персональных данных. Мы не собираем и не храним ваши имя, e-mail и иные персональные данные через Сайт. Запись на услуги осуществляется по телефону — при звонке абонентский номер обрабатывается оператором связи, а разговор может быть использован исключительно для организации записи.</p>
+      <p><b>3. Файлы cookie и localStorage.</b> Сайт использует технические cookie-файлы и данные localStorage (согласие с настоящим уведомлением, настройки отображения). Эти данные не передаются третьим лицам и не используются для рекламного профилирования.</p>
+      <p><b>4. Цели обработки.</b> Обеспечение работы Сайта, отображение контактной информации, учёт согласия на использование cookie.</p>
+      <p><b>5. Передача данных.</b> Персональные данные посетителей не передаются третьим лицам, за исключением случаев, предусмотренных законодательством РФ.</p>
+      <p><b>6. Ваши права.</b> Вы вправе запросить сведения об обработке ваших данных, их уточнение или удаление, направив обращение по телефону, указанному в разделе «Контакты».</p>
+      <p><b>7. Изменения.</b> Оператор вправе изменять Политику; актуальная редакция всегда размещена на этой странице.</p>
+      <p id="pDate"></p>
+    </div>
+    <div class="mdoc" id="doc-cookies">
+      <h3>Политика использования файлов cookie</h3>
+      <p><b>Что такое cookie.</b> Cookie — небольшие текстовые файлы, которые сайт сохраняет в вашем браузере. Они помогают сайту «помнить» ваши настройки и выбор.</p>
+      <p><b>Какие cookie использует этот сайт.</b> Мы используем только <b>необходимые технические cookie и localStorage</b>:</p>
+      <ul>
+        <li>факт вашего согласия с уведомлением об использовании cookie;</li>
+        <li>настройки контактной информации и контента, изменённые через панель владельца (они хранятся только в вашем браузере).</li>
+      </ul>
+      <p>Аналитические и рекламные cookie, счётчики и trackers на сайте <b>не используются</b>. Данные не передаются третьим лицам.</p>
+      <p><b>Как отключить cookie.</b> Вы можете удалить или заблокировать cookie в настройках вашего браузера (обычно раздел «Настройки» → «Конфиденциальность»). Сайт продолжит работать, но уведомление о cookie будет появляться снова.</p>
+      <p>Продолжая пользоваться сайтом после нажатия «Хорошо», вы соглашаетесь с настоящей политикой.</p>
+    </div>
+    <div class="mdoc" id="doc-owner">
+      <h3>О владельце сайта</h3>
+      <p>Сайт принадлежит и поддерживается владельцем парикмахерской «Виктория».</p>
+      <div id="pOwnerBlock"></div>
+      <p><b>Ответственный за обработку обращений:</b> владелец, телефон и часы работы указаны в разделе «Контакты».</p>
+      <p><b>Деятельность:</b> оказание парикмахерских услуг населению. Информация на сайте не является публичной офертой; точные цены уточняйте по телефону.</p>
+    </div>
+  </div>
+</div>
+
+<div class="cookie" id="cookieBar">
+  <p>Мы используем файлы cookie и localStorage — только технические, без рекламы и слежки. <a onclick="openDoc('cookies')">Подробнее</a></p>
+  <button onclick="cookieOk()">Хорошо</button>
+</div>
+
+<button class="adminbtn" id="adminBtn" title="Настройки владельца">⚙</button>
+
+<!-- панель владельца -->
+<div class="overlay" id="panelOv" onclick="if(event.target===this)closePanel()">
+  <div class="modal panel">
+    <button class="x" onclick="closePanel()">×</button>
+    <h3>Панель владельца</h3>
+    <div id="pinBlock">
+      <div class="fld"><label>ПИН-код</label><input type="password" id="pinInput" placeholder="Введите ПИН"></div>
+      <div class="p-actions"><button class="p-save" onclick="checkPin()">Войти</button></div>
+      <div class="msg" id="pinMsg"></div>
+    </div>
+    <div id="panelBody" style="display:none">
+      <div class="fld"><label>Телефон (как показывать)</label><input id="f_phonePretty"></div>
+      <div class="fld"><label>Телефон (для звонка, только цифры, начинается с +7)</label><input id="f_phone"></div>
+      <div class="fld"><label>Адрес</label><input id="f_addr"></div>
+      <div class="fld"><label>Часы работы</label><input id="f_hours"></div>
+      <div class="row2">
+        <div class="fld"><label>Ссылка 2ГИС</label><input id="f_2gis"></div>
+        <div class="fld"><label>Ссылка ВКонтакте</label><input id="f_vk"></div>
+      </div>
+      <div class="fld"><label>Услуги (каждая строка: Название | цена | описание)</label><textarea id="f_srv" rows="6"></textarea></div>
+      <div class="fld"><label>Мастера (каждая строка: Имя | специализация)</label><textarea id="f_mst" rows="3"></textarea></div>
+      <div class="fld"><label>Подписи галереи (через ; )</label><textarea id="f_gal" rows="2"></textarea></div>
+      <div class="fld"><label>ФИО владельца (для документов)</label><input id="f_ownName"></div>
+      <div class="row2">
+        <div class="fld"><label>ИНН</label><input id="f_inn"></div>
+        <div class="fld"><label>ОГРНИП</label><input id="f_ogrnip"></div>
+      </div>
+      <div class="fld"><label>Новый ПИН-код (оставьте пустым, чтобы не менять)</label><input id="f_pin" type="password"></div>
+      <div class="fld"><label>Фотографии</label>
+        <div id="photoBtns"></div>
+        <input type="file" id="fileInput" accept="image/*" style="display:none">
+      </div>
+      <div class="p-actions">
+        <button class="p-save" onclick="savePanel()">Сохранить</button>
+        <button class="p-dl" onclick="backupDl()">Скачать бэкап</button>
+        <button class="p-up" onclick="document.getElementById('upInput').click()">Загрузить бэкап</button>
+        <input type="file" id="upInput" accept=".json" style="display:none" onchange="backupUp(event)">
+        <button class="p-reset" onclick="resetAll()">Сбросить всё</button>
+      </div>
+      <div class="msg" id="pMsg"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DEF = {
+  phone:'+79279883957',
+  phonePretty:'+7 (927) 988-39-57',
+  addr:'Ульяновск, ул. Ульяны Громовой, 5 (Северный м-н, Ленинский район, 432027)',
+  hours:'Ежедневно с 09:00 до 19:00',
+  gis:'https://2gis.ru/ulyanovsk/geo/70000001115527346',
+  vk:'https://vk.com/club_victoria_ulyanovsk',
+  srv:[
+    ['Модельная стрижка','500–800 ₽','Классическая модельная стрижка любой сложности. Цена зависит от длины волос: короткие — 500 ₽, средние — 650 ₽, длинные — 800 ₽.'],
+    ['Стрижка простая','от 200 ₽','Аккуратная базовая стрижка без укладки и моделирования. Быстро, честно, чисто.'],
+    ['Детская стрижка','уточняйте','Стрижём терпеливо и без слёз. Точную цену подскажем по телефону.'],
+    ['Бритьё головы','уточняйте','Чистая работа опасной бритвой или машинкой. Цена по телефону.'],
+    ['Оформление бороды','уточняйте','Форма, контуры, уход. Цена по телефону.'],
+    ['Окрашивание и уход (Estel)','от 600 ₽','Профессиональная косметика Estel: окрашивание, тонирование, уходовые процедуры.']
+  ],
+  mst:[
+    ['Ольга','Стрижки и укладки, опыт более 10 лет'],
+    ['Сергей','Мужские стрижки и оформление бороды'],
+    ['Марина','Окрашивание и уход, косметика Estel']
+  ],
+  gal:[
+    ['Стрижка под машинку','Мужская классика'],
+    ['Модельная стрижка','Женская стрижка'],
+    ['Оформление бороды','Форма и контуры'],
+  ],
+  hero:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1600&q=80',
+  about1:'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=800&q=75',
+  about2:'https://images.unsplash.com/photo-1522337660859-02fbefca7702?w=800&q=75',
+  mPhotos:['https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&q=75','https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=75','https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&q=75'],
+  gPhotos:['https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=75','https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=600&q=75','https://images.unsplash.com/photo-1621607512022-6aecc4fed814?w=600&q=75'],
+  pin:'viktoria',
+  ownName:'ИП Коновалов Сергей Николаевич',
+  inn:'732701459700',
+  ogrnip:'уточняется'
+};
+const FALLBACK='https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=800&q=70';
+let S;
+try{ S = Object.assign(JSON.parse(JSON.stringify(DEF)), JSON.parse(localStorage.getItem('viktoria_site')||'{}')); }catch(e){ S = JSON.parse(JSON.stringify(DEF)); }
+function save(){ localStorage.setItem('viktoria_site', JSON.stringify(S)); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+const fb = el => { el.onerror = ()=>{ el.onerror=null; el.src=FALLBACK; }; return el; };
+
+function tel(){ return 'tel:'+S.phone; }
+function render(){
+  document.getElementById('hcall').href=tel(); document.getElementById('heroCall').href=tel(); document.getElementById('cCall').href=tel();
+  document.getElementById('cPhone').textContent=S.phonePretty; document.getElementById('cPhone').href=tel();
+  document.getElementById('cAddr').textContent=S.addr; document.getElementById('cHours').textContent=S.hours;
+  document.getElementById('c2gis').href=S.gis; document.getElementById('cVk').href=S.vk;
+  document.getElementById('heroBg').style.backgroundImage='url("'+S.hero+'")';
+  document.getElementById('about1').src=S.about1; document.getElementById('about2').src=S.about2;
+  document.getElementById('pOwner1').textContent=S.ownName;
+  document.getElementById('pOwnerBlock').innerHTML =
+    '<p><b>Наименование:</b> '+esc(S.ownName)+'</p><p><b>ИНН:</b> '+esc(S.inn)+'</p><p><b>ОГРНИП:</b> '+esc(S.ogrnip)+'</p><p><b>Адрес:</b> '+esc(S.addr)+'</p><p><b>Телефон:</b> '+esc(S.phonePretty)+'</p>';
+  document.getElementById('fOwner').textContent = S.ownName+' · ИНН '+S.inn+' · Парикмахерские услуги';
+  document.getElementById('fYear').textContent = '© '+new Date().getFullYear()+' Парикмахерская «Виктория», Ульяновск. Сайт-визитка.';
+  const d=new Date(), mon=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  document.getElementById('pDate').textContent='Редакция от '+d.getDate()+' '+mon[d.getMonth()]+' '+d.getFullYear()+' г.';
+  const sl=document.getElementById('srvList'); sl.innerHTML='';
+  S.srv.forEach((it,i)=>{
+    const div=document.createElement('div'); div.className='srv';
+    div.innerHTML='<div class="srv-row"><span class="srv-name">'+esc(it[0])+'</span><span class="srv-dots"></span><span class="srv-price">'+esc(it[1])+'</span><span class="srv-arrow">▾</span></div><div class="srv-body"><div class="srv-body-in">'+esc(it[2])+'<br><a class="btn btn-dark" href="'+tel()+'">Записаться по телефону</a></div></div>';
+    div.querySelector('.srv-row').onclick=()=>div.classList.toggle('open');
+    sl.appendChild(div);
+  });
+  const mg=document.getElementById('mGrid'); mg.innerHTML='';
+  S.mst.forEach((m,i)=>{
+    const c=document.createElement('div'); c.className='m-card';
+    c.innerHTML='<img alt="'+esc(m[0])+'"><div class="in"><h3>'+esc(m[0])+'</h3><p>'+esc(m[1])+'</p></div>';
+    fb(c.querySelector('img')).src=S.mPhotos[i]||S.mPhotos[0];
+    mg.appendChild(c);
+  });
+  const gg=document.getElementById('gGrid'); gg.innerHTML='';
+  S.gal.forEach((g,i)=>{
+    const c=document.createElement('div'); c.className='g-item';
+    c.innerHTML='<img alt="'+esc(g[1])+'"><div class="g-cap"><b>'+esc(g[0])+'</b><br>'+esc(g[1])+'</div>';
+    fb(c.querySelector('img')).src=S.gPhotos[i]||S.gPhotos[0];
+    gg.appendChild(c);
+  });
+  observeAll();
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } }),{threshold:.12});
+function observeAll(){ document.querySelectorAll('.rv:not(.show)').forEach(el=>io.observe(el)); }
+
+function openDoc(id){ document.querySelectorAll('.mdoc').forEach(m=>m.classList.remove('show')); document.getElementById('doc-'+id).classList.add('show'); document.getElementById('docsOv').classList.add('show'); document.body.style.overflow='hidden'; }
+function closeDocs(){ document.getElementById('docsOv').classList.remove('show'); document.body.style.overflow=''; }
+function cookieOk(){ localStorage.setItem('viktoria_cookie','1'); document.getElementById('cookieBar').classList.remove('show'); }
+if(!localStorage.getItem('viktoria_cookie')) setTimeout(()=>document.getElementById('cookieBar').classList.add('show'),1200);
+
+let photoTarget=null;
+function openPanel(){ document.getElementById('panelOv').classList.add('show'); document.body.style.overflow='hidden'; document.getElementById('pinBlock').style.display=S.edited?'block':'block'; }
+function closePanel(){ document.getElementById('panelOv').classList.remove('show'); document.body.style.overflow=''; }
+document.getElementById('adminBtn').onclick=openPanel;
+function checkPin(){
+  if(document.getElementById('pinInput').value===S.pin){
+    document.getElementById('pinBlock').style.display='none';
+    document.getElementById('panelBody').style.display='block';
+    fillPanel();
+  } else { document.getElementById('pinMsg').textContent='Неверный ПИН-код.'; }
+}
+function fillPanel(){
+  const set=(id,v)=>document.getElementById(id).value=v;
+  set('f_phonePretty',S.phonePretty); set('f_phone',S.phone); set('f_addr',S.addr); set('f_hours',S.hours);
+  set('f_2gis',S.gis); set('f_vk',S.vk);
+  set('f_srv',S.srv.map(x=>x.join(' | ')).join('\n'));
+  set('f_mst',S.mst.map(x=>x.join(' | ')).join('\n'));
+  set('f_gal',S.gal.map(x=>x.join(' — ')).join('; '));
+  set('f_ownName',S.ownName); set('f_inn',S.inn); set('f_ogrnip',S.ogrnip); set('f_pin','');
+  const pb=document.getElementById('photoBtns'); pb.innerHTML='';
+  const keys=[['hero','Фото шапки'],['about1','Фото «О салоне» 1'],['about2','Фото «О салоне» 2']];
+  S.mPhotos.forEach((p,i)=>keys.push(['m'+i,'Фото мастера: '+S.mst[i][0]]));
+  S.gPhotos.forEach((p,i)=>keys.push(['g'+i,'Фото галереи '+(i+1)]));
+  keys.forEach(k=>{ const b=document.createElement('button'); b.className='ph-btn'; b.textContent='Заменить: '+k[1]; b.onclick=()=>{photoTarget=k[0]; document.getElementById('fileInput').click();}; pb.appendChild(b); });
+}
+document.getElementById('fileInput').onchange=e=>{
+  const f=e.target.files[0]; if(!f||!photoTarget) return;
+  const img=new Image(), rd=new FileReader();
+  rd.onload=()=>{ img.onload=()=>{
+    const mx=1200, k=Math.min(1,mx/Math.max(img.width,img.height));
+    const cv=document.createElement('canvas'); cv.width=img.width*k; cv.height=img.height*k;
+    cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+    const url=cv.toDataURL('image/jpeg',.82);
+    if(photoTarget==='hero') S.hero=url;
+    else if(photoTarget==='about1') S.about1=url;
+    else if(photoTarget==='about2') S.about2=url;
+    else if(photoTarget[0]==='m') S.mPhotos[+photoTarget.slice(1)]=url;
+    else S.gPhotos[+photoTarget.slice(1)]=url;
+    save(); render(); fillPanel(); document.getElementById('pMsg').textContent='Фото обновлено. Не забудьте «Сохранить».';
+  }; img.src=rd.result; };
+  rd.readAsDataURL(f);
+};
+function savePanel(){
+  const v=id=>document.getElementById(id).value.trim();
+  S.phonePretty=v('f_phonePretty')||S.phonePretty;
+  S.phone=v('f_phone').startsWith('+7')?v('f_phone'):S.phone;
+  S.addr=v('f_addr')||S.addr; S.hours=v('f_hours')||S.hours; S.gis=v('f_2gis')||S.gis; S.vk=v('f_vk')||S.vk;
+  S.srv=v('f_srv').split('\n').filter(x=>x.trim()).map(x=>{ const p=x.split('|'); return [p[0]||'Услуга',(p[1]||'').trim()||'уточняйте',(p[2]||'').trim()]; });
+  S.mst=v('f_mst').split('\n').filter(x=>x.trim()).map(x=>{ const p=x.split('|'); return [(p[0]||'Мастер').trim(),(p[1]||'').trim()]; });
+  S.gal=v('f_gal').split(';').map(x=>x.trim()).filter(Boolean).map(x=>{ const p=x.split('—'); return [(p[0]||'').trim(),(p[1]||'').trim()]; });
+  S.ownName=v('f_ownName')||S.ownName; S.inn=v('f_inn')||S.inn; S.ogrnip=v('f_ogrnip')||S.ogrnip;
+  const np=v('f_pin'); if(np) S.pin=np;
+  S.edited=true; save(); render();
+  document.getElementById('pMsg').textContent='Сохранено! Изменения уже на сайте.';
+}
+function backupDl(){
+  const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='viktoria-backup.json'; a.click();
+}
+function backupUp(e){
+  const f=e.target.files[0]; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{ try{ S=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(rd.result)); save(); render(); fillPanel(); document.getElementById('pMsg').textContent='Бэкап загружен.'; }catch(err){ document.getElementById('pMsg').textContent='Не удалось прочитать файл бэкапа.'; } };
+  rd.readAsText(f);
+}
+function resetAll(){
+  if(confirm('Сбросить ВСЕ изменения к стандартным данным?')){
+    S=JSON.parse(JSON.stringify(DEF)); save(); render(); fillPanel();
+    document.getElementById('pMsg').textContent='Сброшено к стандартным данным.';
+  }
+}
+render();
+</script>
+</body>
+</html>
